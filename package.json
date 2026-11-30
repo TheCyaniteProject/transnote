@@ -1,0 +1,19 @@
+{
+  "name": "transnote",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local audio notes and faster-whisper transcription",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "node scripts/start.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "check": "node --check scripts/start.cjs && node --check electron/main.cjs && node --check electron/preload.cjs && node --check renderer/app.js && python3 -m py_compile backend/transcribe.py backend/live_vad.py",
+    "start:x11": "node scripts/start.cjs --ozone-platform=x11"
+  },
+  "devDependencies": {
+    "electron": "37.10.3"
+  },
+  "allowScripts": {
+    "electron@37.10.3": true
+  }
+}
