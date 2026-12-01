@@ -37,7 +37,8 @@ class SpeechBoundaries:
 
 
 class StreamingVAD:
-    def __init__(self, emit):
+    def __init__(self, emit, frame_callback=None):
+        self.frame_callback = frame_callback
         self.model = get_vad_model()
         self.boundaries = SpeechBoundaries(emit)
         self.pending = np.empty(0, dtype=np.float32)
@@ -75,6 +76,8 @@ class StreamingVAD:
             window = np.concatenate((self.context, frame))[None, :]
             probability, self.h, self.c = self.model.session.run(None, {'input': window, 'h': self.h, 'c': self.c})
             self.context = frame[-64:].copy()
+            if self.frame_callback:
+                self.frame_callback(frame, float(probability.ravel()[0]))
             self.boundaries.feed(float(probability.ravel()[0]))
         self.pending = self.pending[count * 512:].copy()
 
@@ -84,6 +87,8 @@ class StreamingVAD:
             size = len(self.pending)
             window = np.concatenate((self.context, np.pad(self.pending, (0, 512 - size))))[None, :]
             probability, self.h, self.c = self.model.session.run(None, {'input': window, 'h': self.h, 'c': self.c})
+            if self.frame_callback:
+                self.frame_callback(self.pending, float(probability.ravel()[0]))
             self.boundaries.feed(float(probability.ravel()[0]), size)
             self.pending = np.empty(0, dtype=np.float32)
         self.boundaries.flush()

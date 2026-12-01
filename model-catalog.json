@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "tiny.en",
+      "repository": "Systran/faster-whisper-tiny.en",
+      "revision": "main",
+      "sizeMB": 78,
+      "description": "Fast English transcription."
+    },
+    {
+      "id": "small.en",
+      "repository": "Systran/faster-whisper-small.en",
+      "revision": "main",
+      "sizeMB": 487,
+      "description": "More accurate English transcription."
+    },
+    {
+      "id": "distil-large-v3",
+      "repository": "Systran/faster-distil-whisper-large-v3",
+      "revision": "main",
+      "sizeMB": 1515,
+      "description": "Highly accurate English model; GPU recommended."
+    },
+    {
+      "id": "large-v3-turbo",
+      "repository": "dropbox-dash/faster-whisper-large-v3-turbo",
+      "revision": "main",
+      "sizeMB": 1625,
+      "description": "Fast large multilingual model; GPU recommended."
+    }
+  ]
+}

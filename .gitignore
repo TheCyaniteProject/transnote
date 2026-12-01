@@ -2,3 +2,7 @@ node_modules/
 .venv/
 __pycache__/
 *.pyc
+
+.data/
+models/*
+!models/README.md

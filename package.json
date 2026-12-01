@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node scripts/start.cjs",
     "test": "node --test tests/*.test.cjs",
-    "check": "node --check scripts/start.cjs && node --check electron/main.cjs && node --check electron/preload.cjs && node --check renderer/app.js && python3 -m py_compile backend/transcribe.py backend/live_vad.py",
+    "check": "node --check scripts/start.cjs && node --check electron/model-catalog.cjs && node --check electron/runtime.cjs && node --check electron/main.cjs && node --check electron/preload.cjs && node --check renderer/app.js && python3 -m py_compile backend/transcribe.py backend/live_vad.py backend/import_audio.py backend/encode_audio.py backend/model_store.py backend/download_model.py backend/bulk_transcribe.py backend/record_opus.py",
     "start:x11": "node scripts/start.cjs --ozone-platform=x11"
   },
   "devDependencies": {
